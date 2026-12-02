@@ -4,10 +4,10 @@ Tiered, subprocess-backed memory for pi.
 
 Parallel **observers** distill raw conversation chunks into atomic observations committed to the master's branch-local **ledger** (so memory stays correct under `/tree`); a deterministic, model-free **compaction** renders that buffer verbatim into the compaction block. A **consolidator** promotes the oldest observations into durable `.memory/<sessionId>/` topic files, bounding the buffer and giving each session its own durable, `grep`-able long-term memory (a fork seeds its memory from its parent).
 
-## On/off gate (default OFF)
+## On/off gate (default ON)
 
-The extension ships in the global extensions folder during development, so it is **gated off
-per session** and is completely invisible until you turn it on.
+The extension is **enabled by default per session**. Use `/om off` to disable it for a session;
+use `/om on` to enable it again.
 
 - `/om` — toggle for this session
 - `/om on` / `/om off` — set explicitly
